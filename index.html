@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Math Levels</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f0f0f0;
+            padding: 20px;
+            text-align: center;
+        }
+        .box {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 400px;
+            margin: auto;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            font-size: 16px;
+            margin-top: 10px;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            font-size: 16px;
+            margin-top: 5px;
+        }
+        video.fullscreen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            background: black;
+            z-index: 9999;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box" id="gameBox">
+    <h2 id="level">Level 1</h2>
+    <p id="question">What is 3 × 3?</p>
+    <input type="number" id="answer">
+    <button onclick="nextLevel()">Submit</button>
+</div>
+
+<!-- Fullscreen Video -->
+<video id="finalVideo" class="fullscreen" style="display:none;" autoplay muted>
+    <source src="MOV_17658572400643584.mp4" type= "video/mp4">
+    Your browser does not support the video tag.
+</video>
+
+<script>
+let level = 1;
+
+const questions = [
+    "What is 3 × 3?",
+    "What is 4 × 5?",
+    "What is 6 × 2?",
+    "What is 7 × 3?",
+    "What is 8 × 4?"
+];
+
+function nextLevel() {
+    const answerInput = document.getElementById("answer");
+    answerInput.value = "";
+
+    if (level < 5) {
+        level++;
+        document.getElementById("level").innerText = "Level " + level;
+        document.getElementById("question").innerText = questions[level - 1];
+    } else {
+        // Hide game box
+        document.getElementById("gameBox").style.display = "none";
+
+        // Show video
+        const video = document.getElementById("finalVideo");
+        video.style.display = "block";
+
+        // Attempt autoplay with sound
+        video.muted = false; // Remove mute if you want sound
+        video.play().catch(() => {
+            console.log("Autoplay blocked. Click the video to play manually.");
+        });
+    }
+}
+</script>
+
+</body>
+</html>
